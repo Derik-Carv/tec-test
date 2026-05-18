@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../prisma/generated"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model InitialDatabase {
+  init String @unique @default(uuid())
+  initialize Boolean
+}
+
+model Clients {
+  id              String      @id @unique @default(uuid())
+  name            String
+  dataOfBirth     String
+  gender          Genders
+  lastDiagnosisId String?     @unique
+  createAt        DateTime    @default(now())
+  updateAt        DateTime    @updatedAt
+  lastDiagnosis   Diagnosis?  @relation("lastDiagnosis", fields: [lastDiagnosisId], references: [id])
+  allDiagnosis    Diagnosis[] @relation("ClientHistory")
+}
+
+model Diagnosis {
+  id                  String             @id @unique @default(uuid())
+  clientId            String
+  valid               Boolean            @default(true)
+  createAt            DateTime           @default(now())
+  updateAt            DateTime           @updatedAt
+  lastDiaginoseClient Clients?           @relation("lastDiagnosis")
+  client              Clients            @relation("ClientHistory", fields: [clientId], references: [id])
+  illnesses           DiagnosisIllness[] @relation("ilnessIdRelation")
+}
+
+model DiagnosisIllness {
+  id          String    @id @default(uuid())
+  diagnosisId String
+  valid       Boolean   @default(true)
+  illness     Illnesses
+  degree      Degree
+  diagnosis   Diagnosis @relation("ilnessIdRelation", fields: [diagnosisId], references: [id])
+}
+
+enum Genders {
+  Heterosexual
+  Homosexual
+  Bisexual
+  Asexual
+  Pansexual
+  Polysexual
+  Androsexual
+  Gynesexual
+  Demisexual
+}
+
+enum Degree {
+  DEGREE1
+  DEGREE2
+}
+
+enum Illnesses {
+  PNEUMONIA
+  DIABETES_MELLITUS
+  HYPERTENSION
+  BRONCHITIS
+  EMPHYSEMA
+  ASTHMA
+  HEART_FAILURE
+  LUNG_CANCER
+  STOMACH_CANCER
+  CARDIOMYOPATHY
+  SEPTICEMIA
+  BREAST_CANCER
+  PROSTATE_CANCER
+  AIDS
+  KIDNEY_FAILURE
+  COLON_CANCER
+  LIVER_CANCER
+}
