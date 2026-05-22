@@ -11,7 +11,22 @@ A NestJS-based API for managing clients and their medical diagnoses, featuring a
 ### Project Setup
 
 ```bash
+# Install dependencies
 $ npm install
+
+# Run database migrations (creates SQLite database and applies schemas)
+$ npx prisma migrate deploy
+
+# Generate the Prisma Client
+$ npx prisma generate
+```
+
+### Database Seeding
+
+To quickly populate the database with initial sample data (15 clients, diagnoses, and illness histories):
+
+```bash
+$ npm run seed
 ```
 
 ### Run the Project
@@ -20,18 +35,17 @@ $ npm install
 # development
 $ npm run start
 
-# watch mode
-$ npm run start:dev
+# watch mode (development with reload)
+$ npm run dev
 ```
 
 ---
 
-## 🛠 Database Initialization
+## 🛠 Database Management
 
-To quickly populate the database with initial sample data and test the application, use the following endpoint:
-
-- **POST** `/clients/initialize`
-- **Description:** Seeds the database with predefined clients and their corresponding diagnosis history.
+- **Reset database:** `npx prisma migrate reset` (wipes all tables, reapplies migrations).
+- **Re seed database:** `npm run seed` (re seed database).
+- **Prisma Studio (GUI to view data):** `npx prisma studio` (starts web interface on `http://localhost:5555`).
 
 ---
 
