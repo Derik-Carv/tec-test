@@ -20,11 +20,6 @@ export class ClientsController {
     return this.database.create(createClientDto);
   }
 
-  @Post('initialize')
-  initialize() {
-    return this.database.initialClients();
-  }
-
   @Get()
   findAll() {
     return this.database.findAll();
